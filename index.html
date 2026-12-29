@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVC Sheet Studio — Card JPGs, Print Sheets &amp; Passport Photos | 7-Day Free Trial</title>
+<meta name="description" content="Windows desktop app for PVC card shops. Convert PDFs to card JPGs, print sheets and passport photos — 100% offline. 7-day full-feature free trial.">
+<link rel="canonical" href="https://ashishgupta14030-png.github.io/pvc-sheet-studio/">
+<meta name="theme-color" content="#0b110c">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PVC Sheet Studio">
+<meta property="og:title" content="PVC Sheet Studio — Card JPGs, Print Sheets &amp; Passport Photos">
+<meta property="og:description" content="100% offline Windows app for PVC card shops. Try all features free for 7 days.">
+<meta property="og:url" content="https://ashishgupta14030-png.github.io/pvc-sheet-studio/">
+<meta property="og:image" content="https://ashishgupta14030-png.github.io/pvc-sheet-studio/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PVC Sheet Studio — Card JPGs, Print Sheets &amp; Passport Photos">
+<meta name="twitter:description" content="100% offline Windows app for PVC card shops. 7-day full-feature free trial.">
+<meta name="twitter:image" content="https://ashishgupta14030-png.github.io/pvc-sheet-studio/assets/og-image.png">
+<style>
+  :root{
+    --bg:#070b08; --bg-2:#0b110c; --panel:#101711; --panel-2:#0d140f;
+    --line:#223024; --line-2:#314133; --text:#f2f7f1; --muted:#9daf9c; --soft:#c2d0c1;
+    --lime:#c6f552; --lime-2:#d5ff63; --lime-ink:#0e1508; --wa:#25d366;
+    --radius:16px; --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden;
+    font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 22px}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--lime); color:var(--lime-ink); padding:10px 14px; z-index:200; border-radius:0 0 10px 0; font-weight:700}
+  .skip:focus{left:0}
+
+  /* buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 20px;
+    border-radius:12px; border:1px solid transparent; font-weight:700; font-size:.95rem; line-height:1.2;
+    text-decoration:none; cursor:pointer; font-family:inherit;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime); outline-offset:3px}
+  .btn-primary{background:var(--lime); color:var(--lime-ink); box-shadow:0 10px 30px rgba(198,245,82,.18)}
+  .btn-primary:hover{background:var(--lime-2); color:var(--lime-ink)}
+  .btn-ghost{background:rgba(255,255,255,.03); border-color:var(--line-2); color:var(--text)}
+  .btn-ghost:hover{border-color:rgba(198,245,82,.65); color:var(--lime)}
+  .btn-wa{background:var(--wa); color:#05210f; box-shadow:0 10px 30px rgba(37,211,102,.16)}
+  .btn-wa:hover{background:#3be67b}
+  .btn-sm{padding:9px 15px; font-size:.86rem; border-radius:10px}
+  .btn-lg{padding:15px 25px; font-size:1.02rem; border-radius:14px}
+  .btn svg{width:18px; height:18px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+
+  /* header */
+  .site-header{position:sticky; top:0; z-index:80; background:rgba(7,11,8,.84); backdrop-filter:blur(16px); border-bottom:1px solid rgba(34,48,36,.85)}
+  .nav{display:flex; align-items:center; gap:24px; height:68px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:1.05rem; letter-spacing:-.015em; white-space:nowrap}
+  .brand img{width:38px; height:38px; border-radius:10px; display:block}
+  .nav-links{display:flex; align-items:center; gap:24px; margin-left:auto}
+  .nav-links a{color:#b7c6b5; text-decoration:none; font-size:.9rem; font-weight:500; transition:color .15s ease}
+  .nav-links a:hover{color:var(--lime)}
+  .nav .btn{margin-left:2px}
+
+  /* hero */
+  .hero{position:relative; padding:64px 0 26px; overflow:hidden}
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(720px 420px at 12% 6%, rgba(198,245,82,.13), transparent 62%),
+      radial-gradient(620px 420px at 88% 32%, rgba(63,168,156,.11), transparent 66%);
+  }
+  .hero-grid{position:relative; display:grid; grid-template-columns:1.02fr .98fr; gap:46px; align-items:center}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px;
+    border:1px solid rgba(198,245,82,.28); background:rgba(198,245,82,.07); color:#d9ff84;
+    font-size:.76rem; font-weight:700; letter-spacing:.045em; text-transform:uppercase;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 10px var(--lime)}
+  h1{font-size:clamp(2.35rem,4.55vw,3.92rem); line-height:1.045; letter-spacing:-.038em; margin:20px 0 18px; font-weight:800}
+  h1 .grad{background:linear-gradient(100deg,#d9ff77,#b4ea45 68%,#8ddaa5); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{font-size:1.08rem; color:var(--soft); max-width:575px; margin:0 0 26px}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .hero-note{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:19px; color:var(--muted); font-size:.85rem}
+  .hero-note span{display:inline-flex; align-items:center; gap:7px}
+  .hero-note svg{width:15px; height:15px; color:var(--lime); fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .hero-art{position:relative}
+  .shot-glow{position:absolute; inset:-50px; z-index:-1; background:radial-gradient(closest-side,rgba(198,245,82,.17),transparent); filter:blur(30px)}
+  .shot-frame{
+    padding:7px; border-radius:20px;
+    background:linear-gradient(135deg,rgba(198,245,82,.55),rgba(255,255,255,.06) 38%,rgba(73,170,168,.4));
+    box-shadow:0 32px 90px rgba(0,0,0,.6);
+  }
+  .shot-frame img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid rgba(255,255,255,.08)}
+  .art-caption{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:12px; padding:0 5px; color:var(--muted); font-size:.78rem}
+  .art-caption b{color:#c9d8c7; font-weight:600}
+
+  /* trust strip */
+  .trust{margin-top:48px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(255,255,255,.012); padding:18px 0}
+  .trust-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .trust-item{display:flex; align-items:center; justify-content:center; gap:9px; color:#c4d2c3; font-size:.88rem; text-align:center}
+  .tick{width:23px; height:23px; flex:0 0 auto; display:grid; place-items:center; border-radius:50%; background:rgba(198,245,82,.1); border:1px solid rgba(198,245,82,.25); color:var(--lime)}
+  .tick svg{width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+
+  /* sections */
+  .section{position:relative; padding:78px 0}
+  .section-alt{background:linear-gradient(180deg,rgba(255,255,255,.013),rgba(255,255,255,0) 55%)}
+  .section-head{max-width:700px; margin:0 auto 40px; text-align:center}
+  .kicker{color:var(--lime); font-weight:700; font-size:.76rem; letter-spacing:.15em; text-transform:uppercase}
+  .section-head h2, .panel-title{font-size:clamp(1.72rem,3vw,2.48rem); line-height:1.12; letter-spacing:-.027em; margin:10px 0 12px; font-weight:800}
+  .section-head p{margin:0; color:var(--muted); font-size:1.01rem}
+
+  /* features */
+  .features{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .feature{
+    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0)),var(--panel);
+    border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .feature:hover{border-color:rgba(198,245,82,.38); transform:translateY(-2px)}
+  .f-ico{width:43px; height:43px; border-radius:12px; margin-bottom:15px; display:grid; place-items:center; color:var(--lime); background:rgba(198,245,82,.09); border:1px solid rgba(198,245,82,.22)}
+  .f-ico svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .feature h3{margin:0 0 6px; font-size:1.05rem; letter-spacing:-.01em}
+  .feature p{margin:0; color:var(--muted); font-size:.91rem}
+
+  /* screenshots */
+  .shots{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .shot-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:border-color .2s ease, transform .2s ease}
+  .shot-card:hover{border-color:rgba(198,245,82,.32); transform:translateY(-2px)}
+  .shot-card img{display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top left; border-bottom:1px solid var(--line); background:#0a0f0b}
+  .shot-card .cap{padding:14px 16px 17px}
+  .cap b{display:block; font-size:.94rem; margin-bottom:3px}
+  .cap span{display:block; color:var(--muted); font-size:.82rem; line-height:1.45}
+
+  /* pricing */
+  .plans{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; align-items:stretch}
+  .plan{
+    position:relative; display:flex; flex-direction:column; padding:22px 18px 18px;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  }
+  .plan.popular{
+    border-color:rgba(198,245,82,.55);
+    background:linear-gradient(180deg,rgba(198,245,82,.085),rgba(198,245,82,0) 50%),var(--panel);
+    box-shadow:0 18px 46px rgba(0,0,0,.28);
+  }
+  .pop-badge{
+    position:absolute; top:-11px; left:18px; padding:4px 10px; border-radius:999px;
+    background:var(--lime); color:var(--lime-ink); font-size:.66rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; white-space:nowrap;
+  }
+  .plan h3{margin:0 0 10px; font-size:.98rem; color:#eaf3e8; letter-spacing:-.005em}
+  .price{margin:0; font-size:1.78rem; font-weight:800; line-height:1.05; letter-spacing:-.035em; white-space:nowrap}
+  .price small{font-size:.72rem; font-weight:600; letter-spacing:0; color:var(--muted); white-space:normal}
+  .who{margin:5px 0 13px; color:var(--lime); font-size:.79rem; font-weight:700}
+  .plan ul{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:7px}
+  .plan li{display:flex; gap:7px; align-items:flex-start; color:var(--muted); font-size:.82rem; line-height:1.4}
+  .plan li::before{content:"✓"; color:var(--lime); font-weight:800; flex:0 0 auto}
+  .plan .btn{margin-top:auto; width:100%; padding:10px 10px; font-size:.85rem}
+  .price-note{margin:18px auto 0; max-width:720px; text-align:center; color:var(--muted); font-size:.82rem}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .step-num{width:32px; height:32px; margin-bottom:15px; display:grid; place-items:center; border-radius:10px; background:var(--lime); color:var(--lime-ink); font-weight:800; font-size:.9rem}
+  .step h3{margin:0 0 6px; font-size:.98rem}
+  .step p{margin:0; color:var(--muted); font-size:.87rem}
+
+  /* download */
+  .download-panel{
+    display:grid; grid-template-columns:1.35fr .65fr; gap:30px; align-items:center;
+    padding:34px; border-radius:22px; border:1px solid rgba(198,245,82,.3);
+    background:
+      radial-gradient(520px 280px at 0% 0%, rgba(198,245,82,.13), transparent 66%),
+      var(--panel);
+  }
+  .download-panel .kicker{display:block; margin-bottom:8px}
+  .download-panel h2{margin:0 0 10px; font-size:clamp(1.65rem,2.8vw,2.3rem); line-height:1.12; letter-spacing:-.028em}
+  .download-panel p{margin:0; color:var(--soft); font-size:.96rem; max-width:620px}
+  .dl-meta{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; color:var(--muted); font-size:.8rem}
+  .dl-meta span{display:inline-flex; align-items:center; gap:6px}
+  .dl-meta svg{width:14px; height:14px; fill:none; stroke:var(--lime); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+  .dl-buttons{display:flex; flex-wrap:wrap; gap:11px; margin-top:20px}
+  .hash{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:18px 0 8px; padding:10px 12px;
+    border-radius:11px; border:1px solid var(--line); background:#080d09;
+  }
+  .hash code{font-family:Consolas,"Cascadia Mono",monospace; font-size:.72rem; color:#c7d6c5; word-break:break-all; line-height:1.45}
+  .copy-btn{
+    border:1px solid var(--line-2); background:rgba(255,255,255,.03); color:#d7e4d5; border-radius:8px;
+    font-family:inherit; font-size:.76rem; font-weight:700; padding:5px 10px; cursor:pointer; transition:all .15s ease;
+  }
+  .copy-btn:hover{border-color:var(--lime); color:var(--lime)}
+  .fine{color:var(--muted); font-size:.78rem; line-height:1.5}
+  .fine a{color:#bfd0bd; text-decoration:underline; text-decoration-color:rgba(191,208,189,.4); text-underline-offset:2px}
+  .fine a:hover{color:var(--lime)}
+  .qr-side{display:flex; flex-direction:column; align-items:center; gap:10px; justify-self:end}
+  .qr-card{background:#fff; border-radius:18px; padding:12px; width:min(218px,100%); box-shadow:0 18px 45px rgba(0,0,0,.35)}
+  .qr-card img{display:block; width:100%; height:auto; border-radius:8px}
+  .qr-card span{display:block; margin-top:7px; text-align:center; color:#132114; font-size:.78rem; font-weight:800; line-height:1.2}
+  .qr-side .share-note{color:var(--muted); font-size:.76rem; text-align:center; max-width:220px; line-height:1.4}
+
+  /* faq */
+  .faq{display:grid; gap:10px; max-width:830px; margin:0 auto}
+  details{background:var(--panel); border:1px solid var(--line); border-radius:13px; overflow:hidden}
+  details[open]{border-color:rgba(198,245,82,.3)}
+  summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 20px; cursor:pointer; font-weight:600; font-size:.95rem; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; flex:0 0 auto; color:var(--lime); font-size:1.25rem; font-weight:400; line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{margin:0; padding:0 20px 18px; color:var(--muted); font-size:.9rem}
+  details p + p{padding-top:0}
+
+  /* contact */
+  .contact-panel{
+    display:grid; grid-template-columns:1.08fr .92fr; gap:28px; align-items:center; padding:34px; border-radius:22px;
+    background:linear-gradient(120deg,rgba(198,245,82,.09),rgba(255,255,255,.018)),var(--panel); border:1px solid var(--line);
+  }
+  .contact-panel h2{margin:0 0 8px; font-size:clamp(1.6rem,2.6vw,2.2rem); line-height:1.12; letter-spacing:-.025em}
+  .contact-panel p{margin:0; color:var(--soft); font-size:.96rem; max-width:560px}
+  .contact-list{display:grid; gap:9px; margin-top:17px}
+  .contact-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; color:#d8e4d6; font-size:.93rem}
+  .contact-row .lab{min-width:78px; color:var(--muted); font-size:.73rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em}
+  .contact-row a{color:var(--lime); text-decoration:none; font-weight:600}
+  .contact-row a:hover{text-decoration:underline}
+  .contact-actions{display:grid; gap:10px}
+  .contact-actions .btn{width:100%}
+  .contact-actions .small{text-align:center; color:var(--muted); font-size:.78rem; margin-top:2px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line); padding:28px 0 36px; color:var(--muted); font-size:.82rem}
+  .foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px}
+  .foot-brand{display:flex; align-items:center; gap:9px; font-weight:700; color:#dbe7d9}
+  .foot-brand img{width:26px; height:26px; border-radius:7px}
+  .foot-links{display:flex; flex-wrap:wrap; gap:14px 18px}
+  .foot-links a{color:#b9c9b7; text-decoration:none}
+  .foot-links a:hover{color:var(--lime)}
+  .legal{margin-top:17px; line-height:1.58; max-width:1020px; color:#809180}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:26px; z-index:200; transform:translate(-50%,18px); opacity:0; pointer-events:none;
+    padding:10px 17px; border-radius:999px; background:var(--lime); color:var(--lime-ink); font-weight:800; font-size:.85rem;
+    box-shadow:0 12px 34px rgba(0,0,0,.4); transition:opacity .2s ease, transform .2s ease;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* responsive */
+  @media (max-width:1080px){
+    .plans{grid-template-columns:repeat(3,1fr)}
+    .download-panel{grid-template-columns:1.2fr .8fr; padding:30px}
+  }
+  @media (max-width:980px){
+    .hero{padding-top:46px}
+    .hero-grid{grid-template-columns:1fr; gap:34px}
+    .hero-copy{text-align:center}
+    .lead{margin-left:auto; margin-right:auto}
+    .hero-cta,.hero-note{justify-content:center}
+    .hero-art{width:100%; max-width:790px; margin:0 auto}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .shots{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .download-panel{grid-template-columns:1fr}
+    .qr-side{justify-self:start; flex-direction:row; align-items:center; gap:16px}
+    .qr-card{width:180px; flex:0 0 auto}
+    .qr-side .share-note{text-align:left}
+    .contact-panel{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .nav .btn{margin-left:auto}
+    .trust-grid{grid-template-columns:repeat(2,1fr)}
+    .trust-item{justify-content:flex-start; text-align:left}
+    .section{padding:60px 0}
+    .section-head{margin-bottom:30px}
+    .plans{grid-template-columns:repeat(2,1fr)}
+    .download-panel,.contact-panel{padding:24px}
+  }
+  @media (max-width:540px){
+    .wrap{padding:0 17px}
+    .brand{font-size:.98rem}
+    .brand img{width:34px; height:34px}
+    .hero{padding-top:36px}
+    .hero-cta{flex-direction:column; align-items:stretch}
+    .hero-cta .btn{width:100%}
+    .hero-note{justify-content:center; gap:7px 13px; font-size:.8rem}
+    .trust-grid{grid-template-columns:1fr}
+    .features,.shots,.plans,.steps{grid-template-columns:1fr}
+    .plan{padding:22px 20px 20px}
+    .qr-side{flex-direction:column; align-items:center}
+    .qr-side .share-note{text-align:center}
+    .contact-actions .btn,.dl-buttons .btn{width:100%}
+    .dl-buttons{flex-direction:column; align-items:stretch}
+    .panel-title{font-size:1.55rem}
+    .section-head h2{font-size:1.62rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="PVC Sheet Studio home">
+      <img src="assets/icon.png" alt="" width="38" height="38">
+      <span>PVC Sheet Studio</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How to buy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.Setup.2.1.0.exe">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
+      Download
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> Windows 10 / 11 · 100% offline</span>
+        <h1>Card JPGs, print sheets &amp; passport photos <span class="grad">in seconds.</span></h1>
+        <p class="lead">PVC Sheet Studio turns your card PDFs into print-ready files for DRIVING LICENCE, CHIP CARD, RC, Aadhaar, PAN, PVC print sheets and passport photos — all on your own PC.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.Setup.2.1.0.exe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
+            Download Free Trial
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#pricing">See pricing</a>
+        </div>
+        <div class="hero-note">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg> 7-day full-feature trial</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg> No account needed</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg> No internet needed</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="shot-glow" aria-hidden="true"></div>
+        <div class="shot-frame">
+          <img src="assets/screenshot-pdf.webp" alt="PVC Sheet Studio PDF workspace showing DRIVING LICENCE, CHIP CARD, Registration Certificate, Aadhaar, PAN and Print sheets modes" width="1440" height="900">
+        </div>
+        <div class="art-caption">
+          <span><b>PDF → Card JPGs &amp; sheets</b> · 6 modes in one workspace</span>
+          <span>Version 2.1.0</span>
+        </div>
+      </div>
+    </div>
+    <div class="trust">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>100% offline — files stay on your PC</span></div>
+        <div class="trust-item"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>Every section in the free trial</span></div>
+        <div class="trust-item"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>Windows 10 / 11 (64-bit)</span></div>
+        <div class="trust-item"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>Per-user install — no admin password</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Everything in one app</span>
+        <h2>Built for busy card shops</h2>
+        <p>Stop converting files one by one. Add your PDFs, check the preview and export print-ready output in a few clicks.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <h3>Card JPGs</h3>
+          <p>DRIVING LICENCE (default), CHIP CARD DRIVING LICENCE, Registration Certificate, Aadhaar Card and PAN Card — each tuned for its own PDF layout.</p>
+        </article>
+        <article class="feature">
+          <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></div>
+          <h3>Print sheets</h3>
+          <p>Pair fronts and backs automatically and lay cards out 10-up on A4. Preview both sides, then export front, back and all-pages PDFs.</p>
+        </article>
+        <article class="feature">
+          <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.7 2.2-2.5 4-2.5s3.2.8 4 2.5"/></svg></div>
+          <h3>Passport Photo</h3>
+          <p>Offline background removal, black outline, automatic face-framed crop, custom size and 4×6 in, A4 or single-photo sheets.</p>
+        </article>
+        <article class="feature">
+          <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
+          <h3>Resize &amp; Compress</h3>
+          <p>Crop each photo separately, resize by pixels, percentage, print size or preset, and convert to JPG, PNG or WebP with a target KB.</p>
+        </article>
+        <article class="feature">
+          <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 8.5 7 10 4.1-1.5 7-5.6 7-10V6z"/><path d="m9 12.2 2.1 2.1 4-4.2"/></svg></div>
+          <h3>100% private &amp; offline</h3>
+          <p>Your documents and photos never leave your computer. No account, no uploads and no internet connection are needed to use the app.</p>
+        </article>
+        <article class="feature">
+          <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M18 5l2 2"/></svg></div>
+          <h3>Simple licence, easy activation</h3>
+          <p>Try every feature free for 7 days. When you are ready, send your Machine ID on WhatsApp and activate your key in the app — no internet needed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">A quick look inside</span>
+        <h2>Clean, fast and easy to learn</h2>
+        <p>Three connected workspaces for card PDFs, passport photos and everyday image resizing.</p>
+      </div>
+      <div class="shots">
+        <article class="shot-card">
+          <img src="assets/screenshot-pdf.webp" alt="PDF workspace with card modes and print sheets" loading="lazy" width="1440" height="900">
+          <div class="cap"><b>PDF → Card JPGs &amp; sheets</b><span>Driving licence, chip card, RC, Aadhaar, PAN and 10-up print sheets.</span></div>
+        </article>
+        <article class="shot-card">
+          <img src="assets/screenshot-passport.webp" alt="Passport Photo workspace with photo size and sheet options" loading="lazy" width="1440" height="900">
+          <div class="cap"><b>Passport Photo</b><span>Offline cut-out, face-framed crop, size presets and print-ready sheets.</span></div>
+        </article>
+        <article class="shot-card">
+          <img src="assets/screenshot-resize.webp" alt="Resize and Compress workspace with format and quality controls" loading="lazy" width="1440" height="900">
+          <div class="cap"><b>Resize &amp; Compress</b><span>Per-photo crop, resize, format conversion and target file size in KB.</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Simple pricing</span>
+        <h2>Choose the plan that fits your shop</h2>
+        <p>Every new PC gets a full-featured 7-day free trial first. Prices are in Indian Rupees (INR).</p>
+      </div>
+      <div class="plans">
+        <article class="plan popular">
+          <span class="pop-badge">Most popular</span>
+          <h3>Single-PC License</h3>
+          <p class="price">₹1,499</p>
+          <p class="who">1 PC · lifetime</p>
+          <ul>
+            <li>Lifetime key for 1 PC</li>
+            <li>All PDF, photo &amp; resize tools</li>
+            <li>Offline activation — no account</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/919425876554?text=Hi%20Ashish%2C%20I%20want%20to%20buy%20the%20Single-PC%20License%20for%20Rs.1%2C499." target="_blank" rel="noopener">Order on WhatsApp</a>
+        </article>
+        <article class="plan">
+          <h3>Shop Pack</h3>
+          <p class="price">₹1,999</p>
+          <p class="who">2 PCs · lifetime</p>
+          <ul>
+            <li>Lifetime keys for 2 PCs</li>
+            <li>Both PCs use one License ID</li>
+            <li>Save ₹999 vs two singles</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/919425876554?text=Hi%20Ashish%2C%20I%20want%20to%20buy%20the%20Shop%20Pack%20for%202%20PCs%20(Rs.1%2C999)." target="_blank" rel="noopener">Order on WhatsApp</a>
+        </article>
+        <article class="plan">
+          <h3>Quarterly License</h3>
+          <p class="price">₹199 <small>/ 3 months</small></p>
+          <p class="who">1 PC · 3 months</p>
+          <ul>
+            <li>All sections for 3 months</li>
+            <li>Renew every quarter</li>
+            <li>14-day renewal reminder</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/919425876554?text=Hi%20Ashish%2C%20I%20want%20to%20buy%20the%20Quarterly%20License%20(Rs.199%20for%203%20months)." target="_blank" rel="noopener">Order on WhatsApp</a>
+        </article>
+        <article class="plan">
+          <h3>Annual License</h3>
+          <p class="price">₹499 <small>/ year</small></p>
+          <p class="who">1 PC · 12 months</p>
+          <ul>
+            <li>All sections for 1 year</li>
+            <li>Renew yearly</li>
+            <li>14-day renewal reminder</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/919425876554?text=Hi%20Ashish%2C%20I%20want%20to%20buy%20the%20Annual%20License%20(Rs.499%20for%201%20year)." target="_blank" rel="noopener">Order on WhatsApp</a>
+        </article>
+        <article class="plan">
+          <h3>Reseller / Bulk</h3>
+          <p class="price">from ₹1,049 <small>/ PC</small></p>
+          <p class="who">10+ PCs · lifetime</p>
+          <ul>
+            <li>10–24 PCs: ₹1,049 per PC</li>
+            <li>25–49 PCs: ₹975 per PC</li>
+            <li>50+ PCs: ₹899 per PC</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/919425876554?text=Hi%20Ashish%2C%20I%20want%20Reseller%20%2F%20Bulk%20licenses%20for%2010%2B%20PCs." target="_blank" rel="noopener">Ask for bulk price</a>
+        </article>
+      </div>
+      <p class="price-note">Lifetime keys never expire. Quarterly and Annual keys show their expiry date in the License window and remind you 14 days before they end. One key is valid for one PC.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Buying is easy</span>
+        <h2>From download to activated in minutes</h2>
+        <p>Start with the 7-day trial. Buy a licence whenever you are ready — no account and no online checkout needed.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">1</div>
+          <h3>Install &amp; open</h3>
+          <p>Run the Setup file and open PVC Sheet Studio. The app starts in its own desktop window.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">2</div>
+          <h3>Copy your Machine ID</h3>
+          <p>Click the <b>License</b> chip in the top-right corner. Copy the Machine ID shown there.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">3</div>
+          <h3>Send it on WhatsApp</h3>
+          <p>Send your Machine ID and chosen plan on WhatsApp or email. Pay by UPI and receive your key.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">4</div>
+          <h3>Activate &amp; export</h3>
+          <p>Paste the <b>PVC1...</b> key into the License window and press <b>Activate</b>. Exports unlock immediately.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="download-panel">
+        <div>
+          <span class="kicker">Free 7-day trial</span>
+          <h2>Try PVC Sheet Studio on your PC</h2>
+          <p>Download the Windows installer and use every section free for 7 days. No GitHub account, no sign-up and no internet connection are needed.</p>
+          <div class="dl-meta">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg> Version 2.1.0</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Windows 10 / 11 (64-bit)</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 119 MB Setup file</span>
+          </div>
+          <div class="dl-buttons">
+            <a class="btn btn-primary btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.Setup.2.1.0.exe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/latest" target="_blank" rel="noopener">Release page &amp; checksum</a>
+          </div>
+          <div class="hash">
+            <code id="sha">SHA-256: AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025</code>
+            <button class="copy-btn" type="button" data-copy="AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025">Copy hash</button>
+          </div>
+          <p class="fine">Not code-signed yet: if Windows shows “Windows protected your PC”, choose <b>More info → Run anyway</b>. After download, check the SHA-256 with <code>certutil -hashfile "PVC.Sheet.Studio.Setup.2.1.0.exe" SHA256</code>. Also available: <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start Guide (PDF)</a> · <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/EULA.txt" target="_blank" rel="noopener">EULA</a></p>
+        </div>
+        <div class="qr-side">
+          <div class="qr-card">
+            <img src="assets/qr.png" alt="QR code that opens the PVC Sheet Studio download page" width="468" height="468" loading="lazy">
+            <span>Scan to open this page</span>
+          </div>
+          <p class="share-note">Print this QR for your shop counter or share this page on WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Questions?</span>
+        <h2>Frequently asked questions</h2>
+        <p>Quick answers before you download or buy.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do I need a GitHub account to download the app?</summary>
+          <p>No. The download links on this page are public. Click <b>Download for Windows</b> and the Setup file downloads directly — no sign-in is needed. If a GitHub page ever shows a “Sign in” button, ignore it; it is not required to download.</p>
+        </details>
+        <details>
+          <summary>Is PVC Sheet Studio really offline?</summary>
+          <p>Yes. All PDF processing, passport photo work and image resizing happen on your own PC. The app needs no internet connection, no account and uploads nothing. Your documents stay in the app’s data and output folders, or the output folder you choose.</p>
+        </details>
+        <details>
+          <summary>What does the 7-day free trial include?</summary>
+          <p>Every section and every export, free for 7 days. The trial starts the first time you open the app on that PC. When the trial ends, previews still work but exports are locked until you activate a licence key. Reinstalling does not restart the trial.</p>
+        </details>
+        <details>
+          <summary>How do I buy and activate a licence?</summary>
+          <p>Open the app, click the <b>License</b> chip in the top-right corner and copy your <b>Machine ID</b>. Send the Machine ID and your chosen plan on WhatsApp or email, pay by UPI, and you will receive a licence key starting with <b>PVC1.</b>. Paste the key into the License window and click <b>Activate</b>.</p>
+        </details>
+        <details>
+          <summary>Can I use one key on more than one PC?</summary>
+          <p>Each key is bound to the Machine ID of one PC. The <b>Shop Pack</b> covers 2 PCs under one License ID. For extra PCs, contact us on WhatsApp — Reseller / Bulk pricing starts at 10+ PCs.</p>
+        </details>
+        <details>
+          <summary>What happens when a Quarterly or Annual licence expires?</summary>
+          <p>Exports are locked until you renew. The License window shows the expiry date and reminds you 14 days before it ends. Lifetime licences (Single-PC, Shop Pack and Reseller) never expire.</p>
+        </details>
+        <details>
+          <summary>Windows says it is from an unknown publisher. Is it safe?</summary>
+          <p>The app is not code-signed yet, so Windows SmartScreen may warn you. If you downloaded it from this page, click <b>More info → Run anyway</b>. You can verify your download using the SHA-256 hash shown above.</p>
+        </details>
+        <details>
+          <summary>Where are my exported files saved?</summary>
+          <p>Exports go to the output folder you choose in the app. By default this is the <b>output</b> folder beside the installed app. Your original PDFs and photos are never overwritten, and old files are never deleted when you export new ones.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div>
+          <span class="kicker">Order &amp; support</span>
+          <h2>Need a licence or have a question?</h2>
+          <p>Message on WhatsApp with your Machine ID and the plan you want. We will reply with the payment details and your licence key.</p>
+          <div class="contact-list">
+            <div class="contact-row"><span class="lab">Name</span><span>Ashish Kumar Gupta</span></div>
+            <div class="contact-row"><span class="lab">WhatsApp</span><a href="https://wa.me/919425876554?text=Hi%20Ashish%2C%20I%20want%20to%20buy%20PVC%20Sheet%20Studio." target="_blank" rel="noopener">+91 94258 76554</a></div>
+            <div class="contact-row"><span class="lab">Email</span><a href="mailto:ashishgupta14030@gmail.com">ashishgupta14030@gmail.com</a></div>
+            <div class="contact-row">
+              <span class="lab">UPI</span>
+              <span>9425876554@okbizaxis</span>
+              <button class="copy-btn" type="button" data-copy="9425876554@okbizaxis">Copy UPI</button>
+            </div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-wa btn-lg" href="https://wa.me/919425876554?text=Hi%20Ashish%2C%20I%20want%20to%20buy%20PVC%20Sheet%20Studio." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.8A8 8 0 0 1 7.7 19l-4 1 1.1-3.8A8 8 0 1 1 20 11.8Z"/><path d="M9 9.5c.2 2.8 2.7 5.3 5.5 5.5l.9-1.6-2-1-.8.8c-.8-.4-1.4-1-1.8-1.8l.8-.8-1-2z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="mailto:ashishgupta14030@gmail.com?subject=PVC%20Sheet%20Studio%20licence">Email us</a>
+          <p class="small">Usually replies during shop hours (IST).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="foot-brand" href="#">
+        <img src="assets/icon.png" alt="" width="26" height="26">
+        <span>PVC Sheet Studio</span>
+      </a>
+      <div class="foot-links">
+        <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/latest" target="_blank" rel="noopener">Download &amp; release notes</a>
+        <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start Guide</a>
+        <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/EULA.txt" target="_blank" rel="noopener">EULA</a>
+        <a href="https://wa.me/919425876554" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <p class="legal">© 2026 Ashish Kumar Gupta. PVC Sheet Studio is proprietary software. Not affiliated with any government authority. PVC Sheet Studio is a document-processing tool only — it does not issue, verify or authenticate any government or identity document. Only process documents you are authorised to handle, and always check your output before printing or delivery. Use of the software is governed by the End User Licence Agreement.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+<script>
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer = null;
+    function showToast(msg) {
+      toast.textContent = msg || 'Copied';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        var done = function () { showToast('Copied'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else {
+          fallbackCopy(text);
+          done();
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
