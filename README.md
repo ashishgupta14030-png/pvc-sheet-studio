@@ -6,7 +6,7 @@ A fast Windows desktop app for stationery shops, cyber cafés and PVC card centr
 
 **[Download PVC Sheet Studio Setup 2.1.0](https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/latest)**
 
-1. Download `PVC Sheet Studio Setup 2.1.0.exe`.
+1. Download `PVC.Sheet.Studio.Setup.2.1.0.exe`.
 2. Run it. It installs for the current user only — **no admin password is needed**.
 3. Open **PVC Sheet Studio** from the Start Menu or Desktop.
 4. The Quick Start Guide PDF and EULA are installed with the app and included in the Release downloads.
@@ -58,7 +58,7 @@ Each key is bound to the Machine ID it was issued for. Keep your key in a safe p
 
 ## Verify your download
 
-`PVC Sheet Studio Setup 2.1.0.exe` — SHA-256:
+`PVC.Sheet.Studio.Setup.2.1.0.exe` — SHA-256:
 
 ```
 AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025
@@ -67,7 +67,7 @@ AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025
 On Windows, open Command Prompt in the folder where you saved the Setup file and run:
 
 ```bat
-certutil -hashfile "PVC Sheet Studio Setup 2.1.0.exe" SHA256
+certutil -hashfile "PVC.Sheet.Studio.Setup.2.1.0.exe" SHA256
 ```
 
 The hash shown must match the one above.
