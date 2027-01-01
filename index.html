@@ -27,6 +27,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:76px}
   body{
     margin:0; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden;
     font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -203,6 +204,27 @@
   .qr-card span{display:block; margin-top:7px; text-align:center; color:#132114; font-size:.78rem; font-weight:800; line-height:1.2}
   .qr-side .share-note{color:var(--muted); font-size:.76rem; text-align:center; max-width:220px; line-height:1.4}
 
+  /* all versions */
+  .versions{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .version-card{
+    display:flex; flex-direction:column; padding:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0)),var(--panel);
+    border:1px solid var(--line); border-radius:var(--radius);
+  }
+  .version-card.current{
+    border-color:rgba(198,245,82,.5);
+    background:linear-gradient(180deg,rgba(198,245,82,.07),rgba(198,245,82,0) 55%),var(--panel);
+  }
+  .v-head{display:flex; justify-content:space-between; align-items:center; gap:8px 12px; flex-wrap:wrap; margin-bottom:8px}
+  .v-head h3{margin:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:1.08rem; letter-spacing:-.01em}
+  .v-badge{background:var(--lime); color:var(--lime-ink); border-radius:999px; padding:3px 9px; font-size:.64rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase}
+  .v-date{color:var(--muted); font-size:.78rem}
+  .version-card p{margin:0 0 14px; color:var(--muted); font-size:.9rem}
+  .v-links{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
+  .v-links .btn{padding:9px 13px; font-size:.82rem}
+  .version-card .hash{margin:0 0 10px}
+  .version-card .fine{margin:0}
+
   /* faq */
   .faq{display:grid; gap:10px; max-width:830px; margin:0 auto}
   details{background:var(--panel); border:1px solid var(--line); border-radius:13px; overflow:hidden}
@@ -268,6 +290,7 @@
     .qr-card{width:180px; flex:0 0 auto}
     .qr-side .share-note{text-align:left}
     .contact-panel{grid-template-columns:1fr}
+    .versions{grid-template-columns:1fr}
   }
   @media (max-width:760px){
     .nav-links{display:none}
@@ -294,6 +317,8 @@
     .qr-side .share-note{text-align:center}
     .contact-actions .btn,.dl-buttons .btn{width:100%}
     .dl-buttons{flex-direction:column; align-items:stretch}
+    .v-links{flex-direction:column; align-items:stretch}
+    .v-links .btn{width:100%}
     .panel-title{font-size:1.55rem}
     .section-head h2{font-size:1.62rem}
   }
@@ -316,10 +341,11 @@
       <a href="#screens">Screenshots</a>
       <a href="#pricing">Pricing</a>
       <a href="#how">How to buy</a>
+      <a href="#versions">Versions</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.Setup.2.1.0.exe">
+    <a class="btn btn-primary btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/PVC.Sheet.Studio.Setup.2.4.0.exe">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
       Download
     </a>
@@ -334,7 +360,7 @@
         <h1>Card JPGs, print sheets &amp; passport photos <span class="grad">in seconds.</span></h1>
         <p class="lead">PVC Sheet Studio turns your card PDFs into print-ready files for DRIVING LICENCE, CHIP CARD, RC, Aadhaar, PAN, PVC print sheets and passport photos — all on your own PC.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.Setup.2.1.0.exe">
+          <a class="btn btn-primary btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/PVC.Sheet.Studio.Setup.2.4.0.exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
             Download Free Trial
           </a>
@@ -353,7 +379,7 @@
         </div>
         <div class="art-caption">
           <span><b>PDF → Card JPGs &amp; sheets</b> · 6 modes in one workspace</span>
-          <span>Version 2.1.0</span>
+          <span>Version 2.4.0</span>
         </div>
       </div>
     </div>
@@ -378,7 +404,7 @@
         <article class="feature">
           <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
           <h3>Card JPGs</h3>
-          <p>DRIVING LICENCE (default), CHIP CARD DRIVING LICENCE, Registration Certificate, Aadhaar Card and PAN Card — each tuned for its own PDF layout.</p>
+          <p>DRIVING LICENCE (default), CHIP CARD DRIVING LICENCE, Registration Certificate, Aadhaar Card and PAN Card — each tuned for its own PDF layout. DRIVING LICENCE also shifts Page 1 text clear of the left edge so nothing is cut when printed. Aadhaar Card adds a <b>Colour Aadhaar background</b> on/off switch that turns the white e-Aadhaar into a peach-to-green colour card background.</p>
         </article>
         <article class="feature">
           <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></div>
@@ -388,12 +414,12 @@
         <article class="feature">
           <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.7 2.2-2.5 4-2.5s3.2.8 4 2.5"/></svg></div>
           <h3>Passport Photo</h3>
-          <p>Offline background removal, black outline, automatic face-framed crop, custom size and 4×6 in, A4 or single-photo sheets.</p>
+          <p>Offline background removal, black outline, Face Clean, a per-photo <b>Smile</b> slider (−100 to +100; 0 leaves the photo untouched), automatic face-framed crop, custom size and 4×6 in, A4 or single-photo sheets.</p>
         </article>
         <article class="feature">
           <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
           <h3>Resize &amp; Compress</h3>
-          <p>Crop each photo separately, resize by pixels, percentage, print size or preset, and convert to JPG, PNG or WebP with a target KB.</p>
+          <p>Crop and rotate each photo separately (0–360°), resize by pixels, percentage, print size or preset, convert to JPG, PNG or WebP with a target KB, and gently lift or relax smiles across the batch with the <b>Smile</b> slider (−100 to +100; 0 leaves photos untouched).</p>
         </article>
         <article class="feature">
           <div class="f-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 8.5 7 10 4.1-1.5 7-5.6 7-10V6z"/><path d="m9 12.2 2.1 2.1 4-4.2"/></svg></div>
@@ -427,7 +453,7 @@
         </article>
         <article class="shot-card">
           <img src="assets/screenshot-resize.webp" alt="Resize and Compress workspace with format and quality controls" loading="lazy" width="1440" height="900">
-          <div class="cap"><b>Resize &amp; Compress</b><span>Per-photo crop, resize, format conversion and target file size in KB.</span></div>
+          <div class="cap"><b>Resize &amp; Compress</b><span>Per-photo crop and 360° rotation, resize, format conversion and target file size in KB.</span></div>
         </article>
       </div>
     </div>
@@ -542,22 +568,23 @@
           <h2>Try PVC Sheet Studio on your PC</h2>
           <p>Download the Windows installer and use every section free for 7 days. No GitHub account, no sign-up and no internet connection are needed.</p>
           <div class="dl-meta">
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg> Version 2.1.0</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg> Version 2.4.0</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Windows 10 / 11 (64-bit)</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> 119 MB Setup file</span>
           </div>
           <div class="dl-buttons">
-            <a class="btn btn-primary btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.Setup.2.1.0.exe">
+            <a class="btn btn-primary btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/PVC.Sheet.Studio.Setup.2.4.0.exe">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4 16.5v2A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
               Download for Windows
             </a>
             <a class="btn btn-ghost btn-lg" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/latest" target="_blank" rel="noopener">Release page &amp; checksum</a>
           </div>
           <div class="hash">
-            <code id="sha">SHA-256: AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025</code>
-            <button class="copy-btn" type="button" data-copy="AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025">Copy hash</button>
+            <code id="sha">SHA-256: F1069625EB2EC5876BA220BE3E340F43296726D3A883B1FB6BCD0E3B7284C633</code>
+            <button class="copy-btn" type="button" data-copy="F1069625EB2EC5876BA220BE3E340F43296726D3A883B1FB6BCD0E3B7284C633">Copy hash</button>
           </div>
-          <p class="fine">Not code-signed yet: if Windows shows “Windows protected your PC”, choose <b>More info → Run anyway</b>. After download, check the SHA-256 with <code>certutil -hashfile "PVC.Sheet.Studio.Setup.2.1.0.exe" SHA256</code>. Also available: <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start Guide (PDF)</a> · <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/EULA.txt" target="_blank" rel="noopener">EULA</a></p>
+          <p class="fine">Not code-signed yet: if Windows shows “Windows protected your PC”, choose <b>More info → Run anyway</b>. After download, check the SHA-256 with <code>certutil -hashfile "PVC.Sheet.Studio.Setup.2.4.0.exe" SHA256</code>. Also available: <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start Guide (PDF)</a> · <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/EULA.txt" target="_blank" rel="noopener">EULA</a></p>
+          <p class="fine">Looking for an older version? <a href="#versions">See all versions</a> — 2.4.0 is the latest and recommended for new installs.</p>
         </div>
         <div class="qr-side">
           <div class="qr-card">
@@ -567,6 +594,87 @@
           <p class="share-note">Print this QR for your shop counter or share this page on WhatsApp.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="versions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">All versions</span>
+        <h2>Download any PVC Sheet Studio version</h2>
+        <p>Version 2.4.0 is the latest release and is recommended for everyone. Earlier versions stay available here and on GitHub Releases, each with its own Setup file, Quick Start Guide and SHA-256 checksum.</p>
+      </div>
+      <div class="versions">
+        <article class="version-card current">
+          <div class="v-head">
+            <h3>Version 2.4.0 <span class="v-badge">Latest</span></h3>
+            <span class="v-date">31 December 2026</span>
+          </div>
+          <p>Adds the <b>Smile</b> slider to <b>Passport Photo</b> (per photo) and <b>Resize &amp; Compress</b> (whole batch): −100 to +100, 0 leaves photos untouched, and it works offline.</p>
+          <div class="v-links">
+            <a class="btn btn-primary btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/PVC.Sheet.Studio.Setup.2.4.0.exe">Download Setup 2.4.0</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start PDF</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/EULA.txt" target="_blank" rel="noopener">EULA</a>
+          </div>
+          <div class="hash">
+            <code>SHA-256: F1069625EB2EC5876BA220BE3E340F43296726D3A883B1FB6BCD0E3B7284C633</code>
+            <button class="copy-btn" type="button" data-copy="F1069625EB2EC5876BA220BE3E340F43296726D3A883B1FB6BCD0E3B7284C633">Copy hash</button>
+          </div>
+          <p class="fine">Setup 2.4.0 · 119 MB · Windows 10 / 11 (64-bit) · per-user install</p>
+        </article>
+        <article class="version-card">
+          <div class="v-head">
+            <h3>Version 2.3.0</h3>
+            <span class="v-date">31 December 2026</span>
+          </div>
+          <p>Adds the <b>Colour Aadhaar background</b> switch in Aadhaar Card mode — off by default, so the white e-Aadhaar stays unchanged unless you turn it on.</p>
+          <div class="v-links">
+            <a class="btn btn-primary btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.3.0/PVC.Sheet.Studio.Setup.2.3.0.exe">Download Setup 2.3.0</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.3.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start PDF</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.3.0/EULA.txt" target="_blank" rel="noopener">EULA</a>
+          </div>
+          <div class="hash">
+            <code>SHA-256: CF5E2861EDB52B17B2B8DBDC147BFFA5F3C8C41A24450635C72857F35CBB9E6A</code>
+            <button class="copy-btn" type="button" data-copy="CF5E2861EDB52B17B2B8DBDC147BFFA5F3C8C41A24450635C72857F35CBB9E6A">Copy hash</button>
+          </div>
+          <p class="fine">Setup 2.3.0 · 119 MB · Windows 10 / 11 (64-bit) · per-user install</p>
+        </article>
+        <article class="version-card">
+          <div class="v-head">
+            <h3>Version 2.2.0</h3>
+            <span class="v-date">31 December 2026</span>
+          </div>
+          <p>Adds per-photo <b>Crop &amp; Rotate</b> (90°, 180° buttons and any 0–360° angle) in Resize &amp; Compress, and DRIVING LICENCE Page 1 left-edge text clearance.</p>
+          <div class="v-links">
+            <a class="btn btn-primary btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.2.0/PVC.Sheet.Studio.Setup.2.2.0.exe">Download Setup 2.2.0</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.2.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start PDF</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.2.0/EULA.txt" target="_blank" rel="noopener">EULA</a>
+          </div>
+          <div class="hash">
+            <code>SHA-256: 549F3D55C331E24131FCD7F1C0E6E414C394C6D51EC1A31EDF56E867C18A9518</code>
+            <button class="copy-btn" type="button" data-copy="549F3D55C331E24131FCD7F1C0E6E414C394C6D51EC1A31EDF56E867C18A9518">Copy hash</button>
+          </div>
+          <p class="fine">Setup 2.2.0 · 119 MB · Windows 10 / 11 (64-bit) · per-user install</p>
+        </article>
+        <article class="version-card">
+          <div class="v-head">
+            <h3>Version 2.1.0</h3>
+            <span class="v-date">29 December 2026</span>
+          </div>
+          <p>First public release: PDF → Card JPGs &amp; sheets (DRIVING LICENCE, CHIP CARD, RC, Aadhaar, PAN, Print sheets), Passport Photo and Resize &amp; Compress.</p>
+          <div class="v-links">
+            <a class="btn btn-primary btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.Setup.2.1.0.exe">Download Setup 2.1.0</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start PDF</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/EULA.txt" target="_blank" rel="noopener">EULA</a>
+          </div>
+          <div class="hash">
+            <code>SHA-256: AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025</code>
+            <button class="copy-btn" type="button" data-copy="AB9B3D1A9E291D47DE87930A100335F9B7298421F3E676D9694BD5C8E138B025">Copy hash</button>
+          </div>
+          <p class="fine">Setup 2.1.0 · 119 MB · Windows 10 / 11 (64-bit) · per-user install</p>
+        </article>
+      </div>
+      <p class="price-note">All four versions share the same installer, licence plans and 7-day trial. For a new PC, install the latest version (2.4.0).</p>
     </div>
   </section>
 
@@ -609,6 +717,14 @@
         <details>
           <summary>Where are my exported files saved?</summary>
           <p>Exports go to the output folder you choose in the app. By default this is the <b>output</b> folder beside the installed app. Your original PDFs and photos are never overwritten, and old files are never deleted when you export new ones.</p>
+        </details>
+        <details>
+          <summary>Can Aadhaar Card mode give me a colour Aadhaar background?</summary>
+          <p>Yes. In Aadhaar Card mode, turn on the <b>Colour Aadhaar background</b> switch under the options. The white e-Aadhaar paper is replaced with a peach-to-green colour card background, security waves and a green footer band, while your text, photo, QR code and numbers stay as they are. It is <b>off by default</b> — leave it off for the original white e-Aadhaar. The switch affects Aadhaar Card mode only.</p>
+        </details>
+        <details>
+          <summary>Can PVC Sheet Studio make a photo smile?</summary>
+          <p>Yes. <b>Passport Photo</b> has a per-photo <b>Smile</b> slider and <b>Resize &amp; Compress</b> has a batch-wide one, both from <b>−100 to +100</b>: positive values gently lift and widen the mouth corners, negative values relax a smile, and <b>0 leaves the photo untouched</b>. It is a smooth offline adjustment around the mouth and cheeks (<b>not</b> a generative AI model), so it works without an internet connection. It needs a clear, front-facing face — photos without usable facial landmarks are left unchanged with a warning.</p>
         </details>
       </div>
     </div>
@@ -654,8 +770,9 @@
       </a>
       <div class="foot-links">
         <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/latest" target="_blank" rel="noopener">Download &amp; release notes</a>
-        <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start Guide</a>
-        <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.1.0/EULA.txt" target="_blank" rel="noopener">EULA</a>
+        <a href="#versions">All versions</a>
+        <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/PVC.Sheet.Studio.-.Quick.Start.Guide.pdf" target="_blank" rel="noopener">Quick Start Guide</a>
+        <a href="https://github.com/ashishgupta14030-png/pvc-sheet-studio/releases/download/v2.4.0/EULA.txt" target="_blank" rel="noopener">EULA</a>
         <a href="https://wa.me/919425876554" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
